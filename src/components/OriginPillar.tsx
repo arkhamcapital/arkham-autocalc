@@ -49,6 +49,13 @@ const wireframes: Record<string, JSX.Element> = {
 
 const powerCurve = [0.23, 1, 0.32, 1] as [number, number, number, number];
 
+const originFlags: Record<string, { flag: string; ariaLabel: string }> = {
+  Japanese: { flag: "🇯🇵", ariaLabel: "Japan" },
+  Italian: { flag: "🇮🇹", ariaLabel: "Italy" },
+  German: { flag: "🇩🇪", ariaLabel: "Germany" },
+  American: { flag: "🇺🇸", ariaLabel: "United States" },
+};
+
 const OriginPillar = ({ label, country, brands, stat, isActive, onHover, onLeave, onClick, index }: OriginPillarProps) => {
   return (
     <motion.div
@@ -88,9 +95,14 @@ const OriginPillar = ({ label, country, brands, stat, isActive, onHover, onLeave
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 * index, duration: 0.6, ease: powerCurve }}
         >
-          {/* Index number */}
-          <span className="font-mono text-xs text-muted-foreground tracking-widest">
-            0{index + 1}
+          {/* Origin flag */}
+          <span
+            className="font-mono text-lg leading-none text-muted-foreground tracking-widest select-none"
+            role="img"
+            aria-label={originFlags[country]?.ariaLabel ?? country}
+            title={label}
+          >
+            {originFlags[country]?.flag ?? `0${index + 1}`}
           </span>
 
           {/* Country label */}
